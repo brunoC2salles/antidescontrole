@@ -2,6 +2,7 @@
    O título (lead) vem primeiro e sobe mais; o resto segue com atrasos que encolhem. */
 (function () {
   var root = document.documentElement;
+  window.__rv = 1;
   if (!('IntersectionObserver' in window)) { root.classList.remove('js'); return; }
 
   var LEAD = '.hero .h1 > span, .display:not(.h1)';
