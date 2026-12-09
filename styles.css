@@ -200,14 +200,12 @@ p, li { text-wrap: pretty; }
   font-size: 1.35rem; text-decoration: none;
   padding: 18px 28px; margin-top: 10px;
   box-shadow: 6px 6px 0 var(--white);
-  transition: transform .15s ease, box-shadow .15s ease;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 .btn svg { width: 24px; height: 24px; flex: none; }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--white); }
-.btn:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--white); }
+.btn:active { transform: translate(2px, 2px) scale(.98); box-shadow: 3px 3px 0 var(--white); }
 .btn:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
 .sec--red .btn { box-shadow: 6px 6px 0 var(--black); }
-.sec--red .btn:hover { box-shadow: 8px 8px 0 var(--black); }
 .sec--red .btn:active { box-shadow: 3px 3px 0 var(--black); }
 .btn--big { font-size: clamp(1.3rem, 3vw, 1.8rem); padding: 22px 34px; }
 .micro { font-size: .98rem; font-weight: 700; margin-top: 22px; opacity: .95; }
@@ -314,4 +312,61 @@ p, li { text-wrap: pretty; }
     width: min(42vw, 600px);
     margin: 0;
   }
+}
+
+/* ---------- Ritmo e acabamento ---------- */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+body { font-size: 1.1875rem; }
+.sec--black p, .sec--black li { font-weight: 600; }
+.foot { background: #050505; opacity: 1; color: rgba(255,255,255,.78); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--white); }
+  .sec--red .btn:hover { box-shadow: 8px 8px 0 var(--black); }
+  .faq summary:hover { color: var(--yellow); }
+}
+.faq summary { transition: color 160ms var(--ease-out); }
+
+/* FAQ abre com altura animada (navegadores que suportam) */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+  .faq details[open]::details-content { block-size: auto; }
+}
+
+/* Barra de progresso de leitura */
+.progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 50; background: var(--yellow); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+
+/* ---------- Entradas ao rolar ---------- */
+.js .rv { opacity: 0; }
+.js .rv.is-in { animation: rise var(--dur, 600ms) var(--ease-out) var(--d, 0ms) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--rise, 12px)); }
+  to { opacity: 1; transform: none; }
+}
+.js .rv--lead { --rise: 28px; --dur: 760ms; }
+.js .rv--deco { --rise: 0px; --dur: 500ms; }
+.js .rv--art { --rise: 18px; --dur: 1000ms; }
+.js .rv--art.is-in { animation-name: rise-art; }
+@keyframes rise-art {
+  from { opacity: 0; transform: translateY(18px) scale(1.03); }
+  to { opacity: 1; transform: none; }
+}
+/* A tarja preta "desenha" atrás da palavra quando o título assenta */
+
+.js .rv mark { background-size: 0% 1.02em; transition: background-size 700ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + 260ms); }
+.js .rv.is-in mark { background-size: 100% 1.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .rv.is-in { animation: fade 300ms linear both; }
+  @keyframes fade { from { opacity: 0; } }
+  .js .rv mark { transition: none; background-size: 100% 1.02em; }
+  .progress { display: none; }
+  .faq details::details-content { transition: none; }
 }
