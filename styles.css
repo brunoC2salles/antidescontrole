@@ -143,7 +143,6 @@ a { color: inherit; }
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 60%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 60%, transparent 100%);
 }
-.sec--black .split__art { background: radial-gradient(ellipse at 50% 45%, var(--red) 0%, var(--red-deep) 45%, transparent 72%); }
 
 .is-empty { display: none; }
 .split__grid:has(.is-empty) { grid-template-columns: 1fr; max-width: 820px; }

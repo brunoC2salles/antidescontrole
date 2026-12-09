@@ -20,6 +20,12 @@
         ],
         "createdAt": "2026-12-09T20:16:03.283Z",
         "reason": "Fundo vermelho #F40009 é regra do design system aprovada pelo Bruno; texto sobre ele é 19px+ em negrito (texto grande, mínimo 3:1, medido 4.3:1)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "open sans",
+        "createdAt": "2026-12-09T20:42:28.930Z",
+        "reason": "Anton + Open Sans é a tipografia do design system validado pelo Bruno no Notion (Layout ID / Visual)"
       }
     ]
   }
