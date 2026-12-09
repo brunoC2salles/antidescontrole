@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T20:15:48.722Z",
+        "reason": "Sombra deslocada sem desfoque no botão é escolha de direção visual (contraste chapado do design system), não erro"
+      }
+    ]
+  }
+}

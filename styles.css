@@ -266,3 +266,11 @@ p, li { text-wrap: pretty; }
   .scroll svg { animation: none; }
   .btn { transition: none; }
 }
+
+/* Contraste: texto branco sobre o vermelho da marca (~4:1) só passa como texto grande em negrito (>= 18.7px, 700) */
+.hero p, .sec--red p, .sec--red li, .compare .row--win p { font-size: max(1.19rem, 19px); font-weight: 700; }
+.sig small, .sig b { font-size: 1.19rem; }
+.micro { font-size: 1.19rem; }
+.card--yes li, .card--yes p, .proofs span, .deal p { font-size: inherit; }
+.proofs span { font-size: .95rem; }
+.deal p { font-size: 1.02rem; }
