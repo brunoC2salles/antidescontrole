@@ -369,3 +369,33 @@ body { font-size: 1.1875rem; }
 .statement { margin-top: clamp(48px, 7vw, 88px); padding-top: clamp(36px, 5vw, 56px); border-top: 2px solid rgba(255,255,255,.35); text-align: center; }
 .statement .display { margin: 0 auto; font-size: clamp(1.55rem, 7vw, 4.6rem); }
 .statement span { display: block; }
+
+/* ---------- Hero maior ---------- */
+@media (min-width: 821px) {
+  .hero .display.h1 { font-size: clamp(3.2rem, 6vw, 5.6rem); }
+  .hero__copy { max-width: 900px; }
+  .hero .lead, .hero .deal { max-width: 560px; }
+  .hero__art { width: min(38vw, 560px); right: -80px; }
+}
+
+/* ---------- Marketing da esperança preenchendo a seção ---------- */
+.display--xl span { display: block; }
+.display--xl .nw { white-space: nowrap; }
+.display--xl { font-size: clamp(2.1rem, 9.2vw, 7.4rem); line-height: 1.02; }
+.cols--wide { grid-template-columns: 1fr; gap: 28px; }
+@media (min-width: 821px) {
+  .sec--hope .cols__body { max-width: 600px; margin-left: auto; padding-top: 0; }
+  .sec--hope .cols__body p { font-size: 1.3rem; }
+}
+
+/* Fechamento */
+.display--close span { display: block; }
+.close .display--close { font-size: clamp(2.6rem, 7vw, 5.6rem); }
+.close p { max-width: 620px; margin-inline: auto; }
+@media (min-width: 821px) {
+  .hero { position: relative; }
+  .hero__grid { position: static; }
+  .hero__copy { position: relative; z-index: 2; }
+  .hero .display.h1 { font-size: clamp(3.2rem, 5.6vw, 5.2rem); }
+  .hero__art { right: 0; width: min(33vw, 540px); }
+}
