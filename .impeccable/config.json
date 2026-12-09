@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-09T20:15:48.722Z",
         "reason": "Sombra deslocada sem desfoque no botão é escolha de direção visual (contraste chapado do design system), não erro"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T20:16:03.283Z",
+        "reason": "Fundo vermelho #F40009 é regra do design system aprovada pelo Bruno; texto sobre ele é 19px+ em negrito (texto grande, mínimo 3:1, medido 4.3:1)"
       }
     ]
   }
